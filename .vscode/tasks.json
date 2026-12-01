@@ -1,0 +1,57 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build (debug)",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-g",
+        "-O0",
+        "-DLOCAL",
+        "-o",
+        "${workspaceFolder}/build/${fileBasenameNoExtension}",
+        "${file}"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc",
+      "osx": {
+        "command": "/opt/homebrew/bin/g++-15"
+      }
+    },
+    {
+      "label": "build (release)",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-O2",
+        "-o",
+        "${workspaceFolder}/build/${fileBasenameNoExtension}",
+        "${file}"
+      ],
+      "group": "build",
+      "problemMatcher": "$gcc",
+      "osx": {
+        "command": "/opt/homebrew/bin/g++-15"
+      }
+    },
+    {
+      "label": "run",
+      "type": "shell",
+      "command": "${workspaceFolder}/build/${fileBasenameNoExtension}",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      },
+      "dependsOn": "build (debug)",
+      "problemMatcher": []
+    }
+  ]
+}

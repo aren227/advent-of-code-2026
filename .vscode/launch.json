@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/${fileBasenameNoExtension}",
+      "args": [],
+      "cwd": "${fileDirname}",
+      "terminal": "integrated",
+      "preLaunchTask": "build (debug)",
+      "windows": {
+        "type": "cppdbg",
+        "program": "${workspaceFolder}/build/${fileBasenameNoExtension}.exe",
+        "MIMode": "gdb",
+        "externalConsole": true
+      }
+    }
+  ]
+}
